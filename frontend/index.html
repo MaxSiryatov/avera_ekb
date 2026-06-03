@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Avera EKB - Наружная реклама</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading -->
+        <div id="loading" class="flex items-center justify-center" style="height: 100vh;">
+            <div class="text-center">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto"></div>
+                <p class="mt-4 text-gray-500">Загрузка...</p>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div id="main" class="hidden">
+            <!-- Header -->
+            <div class="card" style="margin: 12px;">
+                <div class="flex items-center gap-3 mb-2">
+                    <img src="/images/services/logo.png" alt="Avera EKB" style="width: 48px; height: 48px; object-fit: contain;" onerror="this.style.display='none'">
+                    <div>
+                        <h1 class="text-xl font-bold" style="margin: 0;">Avera EKB</h1>
+                        <p class="text-sm" style="margin: 0; color: var(--color-text-secondary);">Наружная реклама</p>
+                    </div>
+                </div>
+                <div id="user-info" class="text-sm" style="color: var(--color-text-secondary);"></div>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="card" style="margin: 12px; padding: 0;">
+                <div class="flex">
+                    <div class="tab active" data-tab="home">Главная</div>
+                    <div class="tab" data-tab="calculator">Калькулятор</div>
+                    <div class="tab" data-tab="orders">Заказы</div>
+                    <div class="tab" data-tab="profile">Профиль</div>
+                </div>
+            </div>
+
+            <!-- Admin Tab -->
+            <div class="card admin-tab-container" style="margin: 12px; padding: 0;">
+                <div class="tab" data-tab="admin">Панель администратора</div>
+            </div>            
+            <!-- Home Tab -->
+            <div id="home-tab" class="tab-content" style="padding: 0 12px;">
+                <!-- Hero Section -->
+                <div class="card hero-section">
+                    <h1 class="text-2xl font-bold mb-2">Avera EKB</h1>
+                    <p class="text-lg mb-4">Наружная реклама в Екатеринбурге</p>
+                    <p class="text-sm opacity-90">Изготовление вывесок, баннеров, световых коробов и объемных букв любой сложности</p>
+                </div>
+                
+                <!-- Services -->
+                <div class="card">
+                    <h2 class="font-semibold mb-4">Наши услуги</h2>
+                    <div id="services-list" class="space-y-4">
+                        <!-- Вывески -->
+                        <div class="service-card">
+                            <div class="flex items-start gap-4">
+                                <img src="/images/services/sign.jpg" alt="Вывески" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22%3E%3Crect fill=%22%23F4F6F9%22 width=%2280%22 height=%2280%22/%3E%3Ctext x=%2240%22 y=%2245%22 text-anchor=%22middle%22 fill=%22%236B7280%22 font-size=%2224%22%3E🪧%3C/text%3E%3C/svg%3E'">
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-lg">Вывески</h3>
+                                    <p class="text-sm text-gray-600 mt-1">Изготовление наружных вывесок любой сложности. Объёмные буквы, световые короба, композитные панели. Монтаж и обслуживание.</p>
+                                    <p class="text-sm font-semibold mt-2">от 5 000 ₽</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Баннеры -->
+                        <div class="service-card">
+                            <div class="flex items-start gap-4">
+                                <img src="/images/services/banner.jpg" alt="Баннеры" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22%3E%3Crect fill=%22%23F4F6F9%22 width=%2280%22 height=%2280%22/%3E%3Ctext x=%2240%22 y=%2245%22 text-anchor=%22middle%22 fill=%22%236B7280%22 font-size=%2224%22%3E🎯%3C/text%3E%3C/svg%3E'">
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-lg">Баннеры</h3>
+                                    <p class="text-sm text-gray-600 mt-1">Широкоформатная печать на баннерной ткани. Сольвентная и УФ печать. Любые размеры и тиражи.</p>
+                                    <p class="text-sm font-semibold mt-2">от 2 500 ₽</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Световые короба -->
+                        <div class="service-card">
+                            <div class="flex items-start gap-4">
+                                <img src="/images/services/lightbox.jpg" alt="Световые короба" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22%3E%3Crect fill=%22%23F4F6F9%22 width=%2280%22 height=%2280%22/%3E%3Ctext x=%2240%22 y=%2245%22 text-anchor=%22middle%22 fill=%22%236B7280%22 font-size=%2224%22%3E💡%3C/text%3E%3C/svg%3E'">
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-lg">Световые короба</h3>
+                                    <p class="text-sm text-gray-600 mt-1">Производство световых коробов с LED подсветкой. Односторонние и двусторонние. Энергосберегающие технологии.</p>
+                                    <p class="text-sm font-semibold mt-2">от 8 000 ₽</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Таблички -->
+                        <div class="service-card">
+                            <div class="flex items-start gap-4">
+                                <img src="/images/services/plate.jpg" alt="Таблички" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22%3E%3Crect fill=%22%23F4F6F9%22 width=%2280%22 height=%2280%22/%3E%3Ctext x=%2240%22 y=%2245%22 text-anchor=%22middle%22 fill=%22%236B7280%22 font-size=%2224%22%3E📋%3C/text%3E%3C/svg%3E'">
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-lg">Таблички</h3>
+                                    <p class="text-sm text-gray-600 mt-1">Информационные и рекламные таблички. ПВХ, акрил, композит. Интерьерная и наружная печать.</p>
+                                    <p class="text-sm font-semibold mt-2">от 1 500 ₽</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Объемные буквы -->
+                        <div class="service-card">
+                            <div class="flex items-start gap-4">
+                                <img src="/images/services/letters.jpg" alt="Объемные буквы" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22%3E%3Crect fill=%22%23F4F6F9%22 width=%2280%22 height=%2280%22/%3E%3Ctext x=%2240%22 y=%2245%22 text-anchor=%22middle%22 fill=%22%236B7280%22 font-size=%2224%22%3E🔤%3C/text%3E%3C/svg%3E'">
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-lg">Объёмные буквы</h3>
+                                    <p class="text-sm text-gray-600 mt-1">Изготовление объёмных световых и несветовых букв. Акрил, ПВХ, металл. Контражурная и фронтальная подсветка.</p>
+                                    <p class="text-sm font-semibold mt-2">от 12 000 ₽</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Навигация -->
+                        <div class="service-card">
+                            <div class="flex items-start gap-4">
+                                <img src="/images/services/navigation.jpg" alt="Навигация" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22%3E%3Crect fill=%22%23F4F6F9%22 width=%2280%22 height=%2280%22/%3E%3Ctext x=%2240%22 y=%2245%22 text-anchor=%22middle%22 fill=%22%236B7280%22 font-size=%2224%22%3E🧭%3C/text%3E%3C/svg%3E'">
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-lg">Навигационные системы</h3>
+                                    <p class="text-sm text-gray-600 mt-1">Проектирование и изготовление навигационных указателей. Для ТЦ, офисов, парковок. Комплексные решения.</p>
+                                    <p class="text-sm font-semibold mt-2">от 3 000 ₽</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery -->
+                <div class="card">
+                    <h2 class="font-semibold mb-4">Наши работы</h2>
+                    <div id="gallery-list" class="gallery-grid">
+                        <div class="text-center text-gray-500 py-8 col-span-2">Загрузка...</div>
+                    </div>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="card">
+                    <h2 class="font-semibold mb-4">Контакты</h2>
+                    <p class="text-sm text-gray-600 mb-2">📍 г. Екатеринбург</p>
+                    <p class="text-sm text-gray-600 mb-2">📞 +7 (XXX) XXX-XX-XX</p>
+                    <p class="text-sm text-gray-600">⏰ Пн-Пт: 9:00 - 18:00</p>
+                </div>
+            </div>
+            
+            <!-- Calculator Tab -->
+            <div id="calculator-tab" class="tab-content" style="padding: 0 12px;">
+                <div class="card">
+                    <h2 class="font-semibold mb-4">Параметры изделия</h2>
+                    
+                    <label class="block mb-2 text-sm">Тип конструкции</label>
+                    <select id="product-type" class="input-field mb-4">
+                        <option value="sign">Вывеска</option>
+                        <option value="banner">Баннер</option>
+                        <option value="lightbox">Световой короб</option>
+                        <option value="plate">Табличка</option>
+                        <option value="volumetric_letters">Объемные буквы</option>
+                    </select>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block mb-2 text-sm">Ширина (см)</label>
+                            <input type="number" id="width" class="input-field" value="100" min="1">
+                        </div>
+                        <div>
+                            <label class="block mb-2 text-sm">Высота (см)</label>
+                            <input type="number" id="height" class="input-field" value="50" min="1">
+                        </div>
+                    </div>
+                    
+                    <label class="block mb-2 text-sm">Материал</label>
+                    <select id="material" class="input-field mb-4">
+                        <option value="pvc">ПВХ</option>
+                        <option value="acrylic">Акрил</option>
+                        <option value="plastic">Пластик</option>
+                        <option value="composite">Композит</option>
+                    </select>
+                    
+                    <label class="block mb-2 text-sm">Тип печати</label>
+                    <select id="print-type" class="input-field mb-4">
+                        <option value="solvent">Сольвентная</option>
+                        <option value="uv">УФ печать</option>
+                        <option value="interior">Интерьерная</option>
+                    </select>
+                    
+                    <label class="block mb-2 text-sm">Подсветка</label>
+                    <select id="backlight" class="input-field mb-4">
+                        <option value="none">Без подсветки</option>
+                        <option value="led">LED</option>
+                        <option value="neon">Неон</option>
+                    </select>
+                    
+                    <div class="flex items-center mb-4">
+                        <input type="checkbox" id="mounting" class="mr-2">
+                        <label for="mounting" class="text-sm">Монтаж (+2000 ₽)</label>
+                    </div>
+                    
+                    <label class="block mb-2 text-sm">Количество</label>
+                    <input type="number" id="quantity" class="input-field mb-4" value="1" min="1">
+                    
+                    <button id="calculate-btn" class="btn-primary">Рассчитать стоимость</button>
+                </div>
+                
+                <!-- Result -->
+                <div id="calculation-result" class="card hidden">
+                    <h3 class="font-semibold mb-2">Результат расчета</h3>
+                    <div id="result-details" class="text-sm text-gray-600 mb-2"></div>
+                    <div class="text-2xl font-bold text-blue-600" id="result-price"></div>
+                    <div class="mt-4 space-y-2">
+                        <button id="new-order-btn" class="btn-primary">Создать новый заказ</button>
+                        <button id="add-to-existing-btn" class="btn-secondary hidden">Добавить в существующий заказ</button>
+                    </div>
+                </div>
+                
+                <!-- Draft Orders Selection -->
+                <div id="draft-orders-list" class="card hidden">
+                    <h3 class="font-semibold mb-4">Выберите заказ для добавления</h3>
+                    <div id="draft-orders-container" class="space-y-2"></div>
+                    <button id="cancel-add-to-order" class="btn-secondary mt-4">Отмена</button>
+                </div>
+            </div>
+            
+            <!-- Orders Tab -->
+            <div id="orders-tab" class="tab-content">
+                <!-- Filters and Sort -->
+                <div class="card">
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block mb-2 text-sm">Статус</label>
+                            <select id="filter-status" class="input-field text-sm" onchange="loadOrders()">
+                                <option value="">Все</option>
+                                <option value="draft">Черновики</option>
+                                <option value="pending">Ожидает подтверждения</option>
+                                <option value="in_production">В производстве</option>
+                                <option value="ready">Готов</option>
+                                <option value="installed">Установлен</option>
+                                <option value="cancelled">Отменен</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block mb-2 text-sm">Сортировка</label>
+                            <select id="sort-orders" class="input-field text-sm" onchange="loadOrders()">
+                                <option value="created_at-desc">По дате (новые)</option>
+                                <option value="created_at-asc">По дате (старые)</option>
+                                <option value="total_amount-desc">По цене (дорогие)</option>
+                                <option value="total_amount-asc">По цене (дешевые)</option>
+                                <option value="status-desc">По статусу (А-Я)</option>
+                                <option value="status-asc">По статусу (Я-А)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="orders-list">
+                    <div class="card text-center text-gray-500">
+                        <p>Заказов пока нет</p>
+                        <p class="text-sm">Перейдите в калькулятор для расчета</p>
+                    </div>
+                </div>
+
+                <!-- Order Detail View -->
+                <div id="order-detail-view" class="hidden">
+                    <button id="back-to-orders" class="btn-secondary mb-4">← Назад к заказам</button>
+
+                    <div class="card">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-xl font-bold">Заказ #<span id="detail-id"></span></h2>
+                            <span id="detail-status" class="status-badge"></span>
+                        </div>
+
+                        <div id="detail-items" class="mb-4"></div>
+
+                        <div class="border-t pt-4">
+                            <p class="text-sm text-gray-600 mb-1">Итого: <span id="detail-total" class="font-bold text-lg"></span></p>
+                        </div>
+
+                        <div class="border-t pt-4 mt-4">
+                            <h3 class="font-semibold mb-2">Информация</h3>
+                            <p class="text-sm"><strong>Комментарий:</strong> <span id="detail-comment"></span></p>
+                            <p class="text-sm"><strong>Адрес доставки:</strong> <span id="detail-address"></span></p>
+                            <p class="text-sm"><strong>Создан:</strong> <span id="detail-created"></span></p>
+                        </div>
+
+                        <!-- Files Section -->
+                        <div class="border-t pt-4 mt-4">
+                            <h3 class="font-semibold mb-2">Файлы</h3>
+                            <div id="detail-files" class="space-y-2 mb-2"></div>
+                            <label class="btn-secondary inline-block">
+                                📎 Загрузить файл
+                                <input type="file" id="file-upload" class="hidden" accept=".jpg,.jpeg,.png,.pdf,.ai,.cdr,.svg,.tiff,.dwg">
+                            </label>
+                        </div>
+
+                        <!-- Status History -->
+                        <div class="border-t pt-4 mt-4">
+                            <h3 class="font-semibold mb-2">История статусов</h3>
+                            <div id="status-history" class="mt-2"></div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="border-t pt-4 mt-4 space-y-2">
+                            <button id="submit-order-btn" class="btn-primary hidden">Отправить заказ</button>
+                            <button id="edit-order-btn" class="btn-secondary hidden">Редактировать заказ</button>
+                            <button id="delete-order-btn" class="btn-secondary hidden" style="color: #dc2626; border-color: #dc2626;">Удалить заказ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create Order Modal -->
+            <div id="create-order-modal" class="modal hidden">
+                <div class="modal-content">
+                    <h2 class="text-xl font-bold mb-4">Создание заказа</h2>
+                    
+                    <div class="mb-4">
+                        <label class="block mb-2 text-sm">Комментарий</label>
+                        <textarea id="new-order-comment" class="input-field" rows="3" placeholder="Дополнительная информация к заказу"></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block mb-2 text-sm">Адрес доставки</label>
+                        <input type="text" id="new-order-address" class="input-field" placeholder="г. Екатеринбург, ул. ...">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block mb-2 text-sm">Фото/макет</label>
+                        <input type="file" id="new-order-files" class="input-field" multiple accept=".jpg,.jpeg,.png,.pdf,.ai,.cdr,.svg,.tiff,.dwg">
+                        <p class="text-xs text-gray-500 mt-1">Можно выбрать несколько файлов</p>
+                    </div>
+                    
+                    <div class="border-t pt-4 mb-4">
+                        <h3 class="font-semibold mb-2">Товары в заказе:</h3>
+                        <div id="new-order-items-preview" class="text-sm text-gray-600"></div>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <button id="cancel-create-order" class="btn-secondary flex-1">Отмена</button>
+                        <button id="confirm-create-order" class="btn-primary flex-1">Создать</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Admin Tab -->
+            <div id="admin-tab" class="tab-content">
+                <!-- Statistics -->
+                <div class="card" style="background: transparent; border: none; box-shadow: none;">
+                    <h2 class="font-semibold mb-4">Статистика</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card stat-card-blue">
+                            <p class="stat-label">Всего заказов</p>
+                            <p class="stat-value" id="stat-total-orders">0</p>
+                        </div>
+                        <div class="stat-card stat-card-green">
+                            <p class="stat-label">Выручка</p>
+                            <p class="stat-value" id="stat-total-revenue">0 ₽</p>
+                        </div>
+                        <div class="stat-card stat-card-amber">
+                            <p class="stat-label">За неделю</p>
+                            <p class="stat-value" id="stat-recent-orders">0</p>
+                        </div>
+                        <div class="stat-card stat-card-purple">
+                            <p class="stat-label">В работе</p>
+                            <p class="stat-value" id="stat-in-production">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Filters -->
+                <div class="card">
+                    <h2 class="font-semibold mb-4">Фильтры</h2>
+                    <div class="filter-grid mb-4">
+                        <div>
+                            <label class="block mb-2 text-sm">Статус</label>
+                            <select id="admin-filter-status" class="input-field text-sm" onchange="loadAdminOrders()">
+                                <option value="">Все</option>
+                                <option value="draft">Черновики</option>
+                                <option value="pending">Ожидает подтверждения</option>
+                                <option value="in_production">В производстве</option>
+                                <option value="ready">Готов</option>
+                                <option value="installed">Установлен</option>
+                                <option value="cancelled">Отменен</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block mb-2 text-sm">Поиск</label>
+                            <input type="text" id="admin-search" class="input-field text-sm" placeholder="Комментарий, адрес..." oninput="loadAdminOrders()">
+                        </div>
+                    </div>
+                    <div class="filter-grid">
+                        <div>
+                            <label class="block mb-2 text-sm">Сортировка</label>
+                            <select id="admin-sort-by" class="input-field text-sm" onchange="loadAdminOrders()">
+                                <option value="created_at">По дате</option>
+                                <option value="total_amount">По сумме</option>
+                                <option value="status">По статусу</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block mb-2 text-sm">Порядок</label>
+                            <select id="admin-sort-order" class="input-field text-sm" onchange="loadAdminOrders()">
+                                <option value="desc">По убыванию</option>
+                                <option value="asc">По возрастанию</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Orders List -->
+                <div id="admin-orders-list">
+                    <div class="card text-center text-gray-500">
+                        <p>Загрузка...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Admin Order Detail Modal -->
+            <div id="admin-order-modal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold">Заказ #<span id="admin-detail-id"></span></h2>
+                        <button onclick="closeAdminOrderModal()" class="text-gray-500 hover:text-gray-700">✕</button>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-600">Клиент: <span id="admin-detail-client" class="font-semibold"></span></p>
+                        <p class="text-sm text-gray-600">Telegram ID: <span id="admin-detail-tg-id"></span></p>
+                    </div>
+                    
+                    <div class="border-t pt-4 mb-4">
+                        <h3 class="font-semibold mb-2">Статус</h3>
+                        <div class="flex gap-2 mb-2">
+                            <select id="admin-detail-status" class="input-field text-sm flex-1">
+                                <option value="draft">Черновик</option>
+                                <option value="pending">Ожидает подтверждения</option>
+                                <option value="in_production">В производстве</option>
+                                <option value="ready">Готов</option>
+                                <option value="installed">Установлен</option>
+                                <option value="cancelled">Отменен</option>
+                            </select>
+                            <button onclick="updateOrderStatus()" class="btn-primary" style="width: auto;">Применить</button>
+                        </div>
+                        <textarea id="admin-status-comment" class="input-field text-sm" rows="2" placeholder="Комментарий к изменению статуса"></textarea>
+                    </div>
+                    
+                    <div class="border-t pt-4 mb-4">
+                        <h3 class="font-semibold mb-2">Комментарий менеджера</h3>
+                        <textarea id="admin-manager-comment" class="input-field text-sm" rows="3" placeholder="Внутренний комментарий"></textarea>
+                        <button onclick="updateManagerComment()" class="btn-secondary mt-2 text-sm">Сохранить</button>
+                    </div>
+                    
+                    <div class="border-t pt-4 mb-4">
+                        <h3 class="font-semibold mb-2">Товары</h3>
+                        <div id="admin-detail-items" class="space-y-2"></div>
+                    </div>
+                    
+                    <div class="border-t pt-4 mb-4">
+                        <h3 class="font-semibold mb-2">Информация</h3>
+                        <p class="text-sm"><strong>Комментарий клиента:</strong> <span id="admin-detail-comment"></span></p>
+                        <p class="text-sm"><strong>Адрес доставки:</strong> <span id="admin-detail-address"></span></p>
+                        <p class="text-sm"><strong>Сумма:</strong> <span id="admin-detail-total" class="font-bold"></span></p>
+                        <p class="text-sm"><strong>Создан:</strong> <span id="admin-detail-created"></span></p>
+                    </div>
+                    
+                    <div class="border-t pt-4 mb-4">
+                        <h3 class="font-semibold mb-2">История статусов</h3>
+                        <div id="admin-status-history" class="space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Profile Tab -->
+            <div id="profile-tab" class="tab-content hidden" style="padding: 0 12px;">
+                <div class="card">
+                    <h2 class="font-semibold mb-4">Профиль</h2>
+                    <div id="profile-info"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

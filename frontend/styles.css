@@ -1,0 +1,628 @@
+:root {
+    --color-white: #FFFFFF;
+    --color-bg: #F4F6F9;
+    --color-dark: #1A1D22;
+    --color-gray: #2B2F36;
+    
+    --color-accent: #00A3FF;
+    --color-accent-hover: #2D8CFF;
+    
+    --color-bg-color: var(--color-white);
+    --color-secondary-bg: var(--color-bg);
+    --color-text: var(--color-dark);
+    --color-text-secondary: #6B7280;
+    --color-hint: #9CA3AF;
+    --color-border: #E5E7EB;
+    
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+    
+    --font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ========================================
+   Base Styles
+   ======================================== */
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    font-weight: 400;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========================================
+   Typography
+   ======================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-top: 0;
+    margin-bottom: 0.5em;
+}
+
+h1 { font-size: 28px; }
+h2 { font-size: 20px; }
+h3 { font-size: 16px; }
+
+p {
+    margin-top: 0;
+    margin-bottom: 0.5em;
+}
+
+.text-sm {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.text-xs {
+    font-size: 12px;
+}
+
+.font-semibold {
+    font-weight: 600;
+}
+
+.font-bold {
+    font-weight: 700;
+}
+
+/* ========================================
+   Card Component
+   ======================================== */
+
+.card {
+    background-color: var(--color-white);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-hover) 100%);
+    color: var(--color-white);
+    border: none;
+    border-radius: var(--radius-full);
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-accent);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-full);
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+}
+
+.btn-secondary:active {
+    opacity: 0.7;
+}
+
+/* ========================================
+   Form Elements
+   ======================================== */
+
+.input-field {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 400;
+    background-color: var(--color-white);
+    color: var(--color-text);
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(0, 163, 255, 0.1);
+}
+
+.input-field::placeholder {
+    color: var(--color-hint);
+}
+
+select.input-field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+}
+
+/* ========================================
+   Tabs
+   ======================================== */
+
+.tab {
+    padding: 12px 16px;
+    text-align: center;
+    flex: 1;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    transition: all 0.2s ease;
+}
+
+.tab:hover {
+    color: var(--color-accent);
+}
+
+.tab.active {
+    border-bottom-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+
+.hidden {
+    display: none !important;
+}
+
+/* ========================================
+   Admin Tab Container
+   ======================================== */
+
+.admin-tab-container {
+    display: none;
+}
+
+.admin-tab-container .tab {
+    width: 100%;
+    border-bottom: none;
+    border-left: 3px solid transparent;
+}
+
+.admin-tab-container .tab.active {
+    border-bottom: none;
+    border-left-color: var(--color-accent);
+}
+/* ========================================
+   Status Badge
+   ======================================== */
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* ========================================
+   Timeline for Order History
+   ======================================== */
+
+.timeline-item {
+    position: relative;
+    padding-left: 24px;
+    padding-bottom: 16px;
+    border-left: 2px solid var(--color-accent);
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+}
+
+/* ========================================
+   Expand Icon Animation
+   ======================================== */
+
+.expand-icon {
+    transition: transform 0.3s ease;
+}
+
+.expand-icon.rotated {
+    transform: rotate(180deg);
+}
+
+/* ========================================
+   File Preview
+   ======================================== */
+
+.file-preview {
+    max-width: 100px;
+    max-height: 100px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+}
+
+.file-preview:hover {
+    box-shadow: var(--shadow-md);
+}
+
+/* ========================================
+   Hero Section
+   ======================================== */
+
+.hero-section {
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-hover) 100%);
+    color: var(--color-white);
+    border: none;
+}
+
+.hero-section h1 {
+    color: var(--color-white);
+    margin-bottom: 8px;
+}
+
+.hero-section p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* ========================================
+   Gallery Grid
+   ======================================== */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+/* ========================================
+   Gallery Item
+   ======================================== */
+
+.gallery-item {
+    position: relative;
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+}
+
+.gallery-item:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-item .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 60%);
+    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+}
+
+.gallery-item .overlay p {
+    color: var(--color-white);
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .overlay p {
+    opacity: 1;
+}
+
+/* ========================================
+   Modal
+   ======================================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background-color: var(--color-white);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 512px;
+}
+
+/* ========================================
+   Image Modal
+   ======================================== */
+
+.image-modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 20px;
+    backdrop-filter: blur(8px);
+}
+
+.image-modal img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+}
+
+.image-modal .close-btn {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    color: var(--color-white);
+    font-size: 32px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.image-modal .close-btn:hover {
+    opacity: 0.7;
+}
+
+/* ========================================
+   Statistics Cards
+   ======================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.stat-card {
+    padding: 20px 16px;
+    border-radius: var(--radius-md);
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.1;
+    z-index: 0;
+}
+
+.stat-card .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+    margin-top: 4px;
+}
+
+.stat-card .stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+    opacity: 0.8;
+}
+
+/* Blue - Total Orders */
+.stat-card-blue {
+    background-color: #00A3FF;
+    color: #FFFFFF;
+}
+
+.stat-card-blue .stat-value {
+    color: #FFFFFF;
+}
+
+.stat-card-blue .stat-label {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Green - Revenue */
+.stat-card-green {
+    background-color: #10B981;
+    color: #FFFFFF;
+}
+
+.stat-card-green .stat-value {
+    color: #FFFFFF;
+}
+
+.stat-card-green .stat-label {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Amber - Recent Orders */
+.stat-card-amber {
+    background-color: #F59E0B;
+    color: #FFFFFF;
+}
+
+.stat-card-amber .stat-value {
+    color: #FFFFFF;
+}
+
+.stat-card-amber .stat-label {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Purple - In Production */
+.stat-card-purple {
+    background-color: #8B5CF6;
+    color: #FFFFFF;
+}
+
+.stat-card-purple .stat-value {
+    color: #FFFFFF;
+}
+
+.stat-card-purple .stat-label {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ========================================
+   Filter Section
+   ======================================== */
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+/* ========================================
+   Order Item
+   ======================================== */
+
+.order-item {
+    cursor: pointer;
+    transition: box-shadow 0.2s ease;
+}
+
+.order-item:hover {
+    box-shadow: var(--shadow-md);
+}
+
+/* ========================================
+   Service Card
+   ======================================== */
+
+.service-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    background-color: var(--color-white);
+    transition: all 0.2s ease;
+}
+
+.service-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-accent);
+}
+
+.service-card img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+/* ========================================
+   Loading Spinner
+   ======================================== */
+
+.loading-spinner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.loading-spinner .spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--color-border);
+    border-top-color: var(--color-accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (max-width: 640px) {
+    .stats-grid,
+    .gallery-grid,
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .tab {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+    
+    .card {
+        padding: 14px;
+        margin-bottom: 10px;
+    }
+}

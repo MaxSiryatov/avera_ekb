@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00A3FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2D8CFF;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect fill="url(#grad)" width="400" height="400"/>
+  <text x="200" y="180" text-anchor="middle" fill="white" font-family="Arial" font-size="80" font-weight="bold">AVERA</text>
+  <text x="200" y="240" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-family="Arial" font-size="24">Вывески</text>
+  <text x="200" y="280" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="Arial" font-size="16">от 5 000 ₽</text>
+</svg>
